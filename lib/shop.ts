@@ -49,6 +49,18 @@ export const categories = [
 
 export type CategoryId = (typeof categories)[number]["id"];
 
+export type ReviewLength = "short" | "medium" | "long";
+
+export const reviewLengths: {
+  id: ReviewLength;
+  label: string;
+  linesText: string;
+}[] = [
+  { id: "short", label: "1–2 Lines", linesText: "Short & Crisp" },
+  { id: "medium", label: "2–3 Lines", linesText: "Balanced" },
+  { id: "long", label: "4–5 Lines", linesText: "Detailed" },
+];
+
 export function googleReviewUrl() {
   if (shop.placeId) {
     return `https://search.google.com/local/writereview?placeid=${shop.placeId}`;
